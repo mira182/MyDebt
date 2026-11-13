@@ -2,13 +2,14 @@ import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 
+const ACCENT = '#6366f1'
+
 export default createVuetify({
   theme: {
     defaultTheme: 'dark',
-    // Match the indigo accent already used by the tab progress bars.
     themes: {
-      dark: { colors: { primary: '#6366f1' } },
-      light: { colors: { primary: '#6366f1' } }
+      dark: { colors: { primary: ACCENT } },
+      light: { colors: { primary: ACCENT } }
     }
   },
   icons: {

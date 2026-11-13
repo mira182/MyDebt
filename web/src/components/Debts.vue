@@ -200,21 +200,29 @@ export default {
     transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
+/* Stacks the tab label + amount. .v-btn__content is a Vuetify runtime class
+   (not in this template), so the IDE's unused-selector check is a false positive. */
+/*noinspection CssUnusedSymbol*/
 .debt-tab :deep(.v-btn__content) {
-    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
+    gap: 2px;
+    height: 100%;
     overflow: visible;
 }
 
 .debt-tab:hover {
     opacity: 1;
-    background: rgba(var(--v-theme-on-surface), 0.06);
 }
 
+/* v-tab--selected is applied to the active tab by Vuetify at runtime. */
+/*noinspection CssUnusedSymbol*/
 .debt-tab.v-tab--selected {
     opacity: 1;
 }
 
+/*noinspection CssUnusedSymbol*/
 .debt-tab.v-tab--selected::before {
     content: '';
     position: absolute;
@@ -222,17 +230,12 @@ export default {
     left: 0;
     right: 0;
     height: 3px;
-    background: rgb(var(--v-theme-primary));
+    background: var(--app-accent);
 }
 
+/*noinspection CssUnusedSymbol*/
 .debt-tab.v-tab--selected .debt-tab__amount {
     opacity: 0.85;
-}
-
-.debt-tab :deep(.v-btn__content) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
 }
 
 .debt-tab__label {

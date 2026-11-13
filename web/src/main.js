@@ -6,6 +6,7 @@ import i18n from './i18n'
 import store from './store'
 import router from './router'
 import '@mdi/font/css/materialdesignicons.css'
+import './styles/app.css'
 
 const app = createApp(App)
 
