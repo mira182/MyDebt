@@ -25,30 +25,33 @@
                 <v-window-item v-for="debt in sortedDebts" :key="debt.id" :value="debt.id">
                     <v-card v-if="debt" class="pa-4">
                         <div class="summary-head">
-                            <div class="summary-group">
-                                <h3 class="summary-title">
-                                    {{ $t('debts.summary') }}
-                                    <span v-if="isPaidOff(debt)" class="paid-badge">
-                                        <v-icon size="x-small" color="success">mdi-check</v-icon> {{ $t('debts.paidOff') }}
-                                    </span>
-                                </h3>
-                                <div class="summary-line">
-                                    <span>{{ $t('debts.debtAmount') }}: <strong>{{ $formatPrice(debt.initialDebt) }} Kč</strong></span>
-                                    <span>{{ $t('debts.paid') }}: <strong>{{ $formatPrice(paidAmount(debt)) }} Kč</strong> ({{ roundedPercentage(debt) }} %)</span>
-                                    <span :class="{ ok: isPaidOff(debt) }">{{ $t('debts.remaining') }}: <strong>{{ $formatPrice(remainingAmount(debt)) }} Kč</strong></span>
-                                    <span>{{ $t('debts.created') }}: <strong>{{ debt.debtStartDate }}</strong></span>
-                                </div>
-                                <p v-if="debt.description" class="summary-description">{{ debt.description }}</p>
-                            </div>
+                            <h3 class="summary-title">
+                                {{ debt.title }}
+                                <span v-if="isPaidOff(debt)" class="paid-badge">
+                                    <v-icon size="x-small" color="success">mdi-check</v-icon> {{ $t('debts.paidOff') }}
+                                </span>
+                            </h3>
 
+                            <!-- All actions live at the end of the title row, every screen size -->
                             <div class="summary-actions">
                                 <CreatePaymentDialog v-on:save-payment="addPayment(debt.id, $event)"/>
                                 <EditDebtDialog v-bind:debt="debt" v-on:save-debt="updateDebt($event)"/>
-                                <v-btn variant="text" size="small" color="error" @click="deleteDebt(debt)">
-                                    <v-icon size="small" class="mr-1">mdi-delete</v-icon>{{ $t('debts.deleteDebt') }}
+                                <v-btn variant="tonal" color="error"
+                                       :icon="mobile" :size="mobile ? 'small' : undefined"
+                                       :aria-label="$t('debts.deleteDebt')" :title="$t('debts.deleteDebt')"
+                                       @click="deleteDebt(debt)">
+                                    <v-icon :start="!mobile" :size="mobile ? 'small' : undefined">mdi-delete</v-icon><template v-if="!mobile">{{ $t('debts.deleteDebt') }}</template>
                                 </v-btn>
                             </div>
                         </div>
+
+                        <div class="summary-line">
+                            <span>{{ $t('debts.debtAmount') }}: <strong>{{ $formatPrice(debt.initialDebt) }} Kč</strong></span>
+                            <span>{{ $t('debts.paid') }}: <strong>{{ $formatPrice(paidAmount(debt)) }} Kč</strong> ({{ roundedPercentage(debt) }} %)</span>
+                            <span :class="{ ok: isPaidOff(debt) }">{{ $t('debts.remaining') }}: <strong>{{ $formatPrice(remainingAmount(debt)) }} Kč</strong></span>
+                            <span>{{ $t('debts.created') }}: <strong>{{ debt.debtStartDate }}</strong></span>
+                        </div>
+                        <p v-if="debt.description" class="summary-description">{{ debt.description }}</p>
 
                         <Payments class="mt-4" :debt-id="debt.id" :reload-key="reloadKeyFor(debt.id)"
                                   v-on:payment-deleted="refreshDebt(debt.id)"
@@ -80,6 +83,9 @@ export default {
         }
     },
     computed: {
+        mobile() {
+            return this.$vuetify.display.smAndDown;
+        },
         // Unpaid first (oldest created first), fully paid ones pushed to the end.
         // debtStartDate is an ISO date, so it sorts chronologically as a string.
         sortedDebts() {
@@ -246,17 +252,19 @@ export default {
 .summary-head {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 8px 16px;
+    margin-bottom: 14px;
 }
 
 .summary-title {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.05rem;
-    margin-bottom: 8px;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0;
 }
 
 .paid-badge {
@@ -294,6 +302,6 @@ export default {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
 }
 </style>

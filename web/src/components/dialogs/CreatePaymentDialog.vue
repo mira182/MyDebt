@@ -1,8 +1,11 @@
 <template>
     <v-dialog v-model="dialog" persistent max-width="400px">
         <template v-slot:activator="{ props }">
-            <v-btn variant="text" size="small" color="primary" v-bind="props">
-                <v-icon size="small" class="mr-1">mdi-plus</v-icon>{{ $t('debts.addPayment') }}
+            <v-btn variant="flat" :size="mobile ? 'small' : undefined" color="primary" class="font-weight-bold"
+                   :icon="mobile"
+                   :aria-label="$t('debts.addPayment')" :title="$t('debts.addPayment')"
+                   v-bind="props">
+                <v-icon :start="!mobile" :size="mobile ? 'small' : undefined">mdi-plus</v-icon><template v-if="!mobile">{{ $t('debts.addPayment') }}</template>
             </v-btn>
         </template>
 
@@ -51,6 +54,11 @@ import MoneyField from "@/components/MoneyField.vue";
                     value => !!value || 'Required.',
                 ],
                 newPayment: {},
+            }
+        },
+        computed: {
+            mobile() {
+                return this.$vuetify.display.smAndDown;
             }
         },
         methods: {

@@ -2,8 +2,11 @@
     <v-dialog v-model="dialog" persistent max-width="400px">
 
         <template v-slot:activator="{ props }">
-            <v-btn variant="text" size="small" v-bind="props">
-                <v-icon size="small" class="mr-1">mdi-pencil</v-icon>{{ $t('debts.editDebt') }}
+            <v-btn variant="tonal"
+                   :icon="mobile" :size="mobile ? 'small' : undefined"
+                   :aria-label="$t('debts.editDebt')" :title="$t('debts.editDebt')"
+                   v-bind="props">
+                <v-icon :start="!mobile" :size="mobile ? 'small' : undefined">mdi-pencil</v-icon><template v-if="!mobile">{{ $t('debts.editDebt') }}</template>
             </v-btn>
         </template>
 
@@ -62,6 +65,11 @@ export default {
                 value => !!value || 'Required.',
             ],
             editedDebt: Object.assign({}, this.debt)
+        }
+    },
+    computed: {
+        mobile() {
+            return this.$vuetify.display.smAndDown;
         }
     },
     watch: {

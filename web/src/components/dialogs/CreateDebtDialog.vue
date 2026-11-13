@@ -2,8 +2,11 @@
     <v-dialog v-model="createDebtDialog" persistent max-width="400px">
 
         <template v-slot:activator="{ props }">
-            <v-btn color="primary" variant="flat" prepend-icon="mdi-plus" v-bind="props">
-                {{ $t('debts.addDebt') }}
+            <v-btn color="primary" variant="flat"
+                   :icon="mobile"
+                   :aria-label="$t('debts.addDebt')" :title="$t('debts.addDebt')"
+                   v-bind="props">
+                <v-icon :start="!mobile">mdi-plus</v-icon><template v-if="!mobile">{{ $t('debts.addDebt') }}</template>
             </v-btn>
         </template>
 
@@ -64,6 +67,11 @@ export default {
                 value => !!value || 'Required.',
             ],
             newDebt: {}
+        }
+    },
+    computed: {
+        mobile() {
+            return this.$vuetify.display.smAndDown;
         }
     },
     methods: {
