@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="My Debt">
+  <defs>
+    <linearGradient id="debtGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15707f"/>
+      <stop offset="1" stop-color="#57b98b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square gradient frame with white interior -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#debtGrad)"/>
+  <rect x="64" y="64" width="384" height="384" rx="74" fill="#ffffff"/>
+
+  <!-- Document with a folded top-left corner -->
+  <path d="M194 140 H336 V404 H150 V184 Z" fill="url(#debtGrad)"/>
+  <path d="M150 184 H194 V140 Z" fill="#bfe8dd"/>
+
+  <!-- DEBT label -->
+  <text x="265" y="200" text-anchor="middle" fill="#ffffff"
+        font-family="Arial, Helvetica, sans-serif" font-weight="700"
+        font-size="52" letter-spacing="2">DEBT</text>
+
+  <!-- Ruled lines -->
+  <g fill="#ffffff">
+    <rect x="174" y="238" width="116" height="12" rx="6"/>
+    <rect x="174" y="282" width="116" height="12" rx="6"/>
+    <rect x="174" y="326" width="116" height="12" rx="6"/>
+    <rect x="174" y="370" width="88" height="12" rx="6"/>
+  </g>
+
+  <!-- Coin -->
+  <circle cx="356" cy="380" r="64" fill="url(#debtGrad)"/>
+  <text x="356" y="414" text-anchor="middle" fill="#ffffff"
+        font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="86">$</text>
+</svg>
